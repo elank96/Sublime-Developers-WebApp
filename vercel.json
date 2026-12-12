@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/download/asset-accelerator",
+      "destination": "https://github.com/elank96/Sublime-Developers-WebApp/releases/download/asset-accelerator-v1.0.0/AssetAccelerator-1.0.0-win64.zip",
+      "permanent": false
+    },
+    { "source": "/assetaccelerator", "destination": "/asset-accelerator/", "permanent": true },
+    { "source": "/colorrun-page", "destination": "/color-run/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

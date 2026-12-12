@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Run · Sublime Developers</title>
+  <meta name="description" content="Color Run: a free number-merging puzzle game you play in your browser. Survival, Level and Daily runs.">
+  <meta property="og:title" content="Color Run · Sublime Developers">
+  <meta property="og:description" content="A free number-merging puzzle game you play in your browser.">
+  <meta property="og:image" content="https://sublimedevs.io/assets/img/colorrun-1200.webp">
+  <meta name="theme-color" content="#11132a">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>sublime developers</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/color-run/" aria-current="page">color run</a>
+        <a href="/asset-accelerator/">asset accelerator</a>
+        <a class="hide-sm" href="/#contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="plate hero drift veil-left veil-deep" aria-label="Color Run">
+      <picture><img src="/assets/img/colorrun-2400.webp" srcset="/assets/img/colorrun-1200.webp 1200w, /assets/img/colorrun-2400.webp 2400w" sizes="100vw" alt="Broad bands of painted colour, rose, violet, teal and gold, run to a flat horizon under a gold-to-violet sky."></picture>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">game · free · in your browser</p>
+        <h1 class="reveal d1">Color <em>Run</em></h1>
+        <p class="lede reveal d2">A number-merging puzzle on a grid. Drag a number onto the one next to it to merge them, trigger colours for bonus points, and keep symbols from taking over the board.</p>
+        <div class="actions reveal d3">
+          <a class="btn solid" href="/colorrun/">play in your browser <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#demo">watch a round</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="center">
+        <p class="eyebrow reveal" style="justify-content:center">gameplay</p>
+        <h2 class="reveal d1">a few rounds, <em>recorded</em></h2>
+      </div>
+      <figure class="reveal" style="margin-top:clamp(2.5rem,6vw,4rem)">
+        <div class="frame video-frame">
+          <video src="/assets/demo/colorrun-demo.mp4" poster="/assets/demo/colorrun-poster.webp" controls muted playsinline preload="metadata" loop></video>
+        </div>
+        <figcaption>A Survival Run, recorded in the browser and sped up a little. Merges light up the colours on the right, Freeze and Virus symbols appear, and scoring clears them.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" id="how">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">how it plays</p>
+          <h2 class="reveal d1">merge, <em>score</em>, repeat</h2>
+        </div>
+        <div class="prose">
+          <p class="bright reveal"><b>Merging.</b> Drag a number onto the one next to it. The two multiply, and the product's digits are added up until one digit is left: 8 × 9 = 72, and 7 + 2 = 9, so the cell becomes 9 and the move scores 9.</p>
+          <p class="reveal d1"><b>Colours.</b> Each colour waits for a particular kind of merge (two primes, a square product, numbers that share a factor) and pays a bonus when it gets one.</p>
+          <p class="reveal d2"><b>Symbols.</b> Symbols appear on cells and get in your way: they lock the cells around them, spread across the board, or end the game if they gather.</p>
+        </div>
+      </div>
+      <div class="caveats" style="margin-top:clamp(3rem,7vw,4.5rem)">
+        <div class="caveat reveal"><h4>Survival Run</h4><p>No goal and no move limit. Play until the board beats you; the score is the point. Five of the ten colours are drawn for each game.</p></div>
+        <div class="caveat reveal d1"><h4>Level Run</h4><p>A run of levels, each with a goal and a limited number of moves, and three lives. Every level is generated for you and checked to be solvable. Coins buy relics.</p></div>
+        <div class="caveat reveal d2"><h4>Daily Run</h4><p>A Level Run whose board is set by the date: everyone plays the same run that day. Scores stay on your device.</p></div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section">
+      <p class="eyebrow reveal">before you play</p>
+      <div class="caveats">
+        <div class="caveat reveal"><h4>Nothing to install</h4><p>Runs in a current desktop Chrome, Edge, Firefox or Safari.</p></div>
+        <div class="caveat reveal d1"><h4>About 60 MB</h4><p>The first visit downloads the game (about 60 MB); your browser keeps it after that.</p></div>
+        <div class="caveat reveal d2"><h4>Mouse or trackpad</h4><p>Built for a desktop screen. Phones and tablets may work, but the grid is easier on a larger screen.</p></div>
+      </div>
+      <div class="actions reveal" style="margin-top:3rem">
+        <a class="btn solid" href="/colorrun/">play Color Run <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="plate closing" aria-label="Asset Accelerator">
+      <picture><img src="/assets/img/accelerator-2400.webp" srcset="/assets/img/accelerator-1200.webp 1200w, /assets/img/accelerator-2400.webp 2400w" sizes="100vw" alt="A lone flat-topped mesa stands on a mirror-flat salt plain at dusk, reflected beneath it." loading="lazy"></picture>
+      <div class="hero-inner">
+        <p class="eyebrow reveal" style="justify-content:center">also by sublime developers</p>
+        <h2 class="reveal d1">Asset <em>Accelerator</em></h2>
+        <p class="lede reveal d2">Turns concept art into game-ready 3D assets for Unreal Engine 5.</p>
+        <div class="actions reveal d3" style="justify-content:center"><a class="btn" href="/asset-accelerator/">Asset Accelerator <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Sublime Developers</span>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/asset-accelerator/">Asset Accelerator</a><a href="mailto:elan@sublimedevs.io">Contact</a></nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
