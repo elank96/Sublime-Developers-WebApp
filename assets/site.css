@@ -301,3 +301,5 @@ footer { border-top: 1px solid var(--cream-faint); }
 /* web app button while the hosted app is not live yet */
 .btn.soon { cursor: default; opacity: .62; filter: saturate(.6); }
 .btn.soon:hover { transform: none; }
+
+[hidden] { display: none !important; }

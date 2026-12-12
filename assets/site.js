@@ -74,11 +74,10 @@
   requestAnimationFrame(tick);
 })();
 
-/* Web app links: until the hosted app answers, say so instead of sending people to a dead page. */
+/* Web app: until the hosted app answers, say so instead of sending people to a dead page. */
 (function () {
-  var links = document.querySelectorAll("a[data-app]");
-  if (!links.length || !window.fetch) return;
-  var url = links[0].href.replace(/\/?$/, "/") + "api/health";
+  var links = document.querySelectorAll("a[data-app]"), notes = document.querySelectorAll("[data-app-note]");
+  if ((!links.length && !notes.length) || !window.fetch) return;
   var soon = function () {
     links.forEach(function (a) {
       a.removeAttribute("href");
@@ -87,9 +86,10 @@
       a.innerHTML = "web app · opening soon";
       a.title = "The hosted version is being set up. The Windows app works today.";
     });
+    notes.forEach(function (n) { n.hidden = false; });
   };
   var timer = setTimeout(soon, 6000);
-  fetch(url, { mode: "no-cors", cache: "no-store" })
+  fetch("https://app.sublimedevs.io/api/health", { mode: "no-cors", cache: "no-store" })
     .then(function () { clearTimeout(timer); })
     .catch(function () { clearTimeout(timer); soon(); });
 })();
