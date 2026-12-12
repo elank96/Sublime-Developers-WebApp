@@ -1,0 +1,95 @@
+/* Sublime Developers: drifting motes, slow reveals, a nav that settles as you scroll. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // nav background once the painting has scrolled away a little
+  var nav = document.querySelector(".nav");
+  function onScroll() { if (nav) nav.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // reveal on scroll
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add("seen"); });
+  }
+
+  // motes: dust in late light by day, snow by night (data-motes="snow")
+  var c = document.getElementById("motes");
+  if (!c || reduce) return;
+  var ctx = c.getContext("2d");
+  var kind = document.body.getAttribute("data-motes") || "dust";
+  var W, H, dpr, motes = [];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, (W * H) / 22000));
+    motes = [];
+    for (var i = 0; i < n; i++) motes.push(spawn(true));
+  }
+  function spawn(anywhere) {
+    var snow = kind === "snow";
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : (snow ? -10 : H + 10),
+      r: snow ? 0.6 + Math.random() * 1.6 : 0.4 + Math.random() * 1.3,
+      vx: (Math.random() - 0.5) * (snow ? 0.25 : 0.12),
+      vy: snow ? 0.18 + Math.random() * 0.35 : -(0.04 + Math.random() * 0.12),
+      ph: Math.random() * Math.PI * 2,
+      a: 0.15 + Math.random() * 0.45,
+      warm: Math.random() < 0.35
+    };
+  }
+  var t = 0, running = true;
+  document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+  function tick() {
+    if (!running) return;
+    t += 0.008;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      m.x += m.vx + Math.sin(t * 1.3 + m.ph) * 0.12;
+      m.y += m.vy;
+      if (m.y < -12 || m.y > H + 12 || m.x < -12 || m.x > W + 12) { motes[i] = spawn(false); continue; }
+      var tw = 0.65 + 0.35 * Math.sin(t * 2.2 + m.ph * 3);
+      ctx.beginPath();
+      ctx.fillStyle = m.warm && kind !== "snow"
+        ? "rgba(240,200,150," + (m.a * tw) + ")"
+        : "rgba(242,236,224," + (m.a * tw) + ")";
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  var to;
+  window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(size, 200); });
+  size();
+  requestAnimationFrame(tick);
+})();
+
+/* Web app links: until the hosted app answers, say so instead of sending people to a dead page. */
+(function () {
+  var links = document.querySelectorAll("a[data-app]");
+  if (!links.length || !window.fetch) return;
+  var url = links[0].href.replace(/\/?$/, "/") + "api/health";
+  var soon = function () {
+    links.forEach(function (a) {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.classList.add("soon");
+      a.innerHTML = "web app · opening soon";
+      a.title = "The hosted version is being set up. The Windows app works today.";
+    });
+  };
+  var timer = setTimeout(soon, 6000);
+  fetch(url, { mode: "no-cors", cache: "no-store" })
+    .then(function () { clearTimeout(timer); })
+    .catch(function () { clearTimeout(timer); soon(); });
+})();

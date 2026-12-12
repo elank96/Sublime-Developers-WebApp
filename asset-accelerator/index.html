@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Accelerator · Sublime Developers</title>
+  <meta name="description" content="Asset Accelerator turns concept art into game-ready 3D assets for Unreal Engine 5: isolate each object, draw four views, build a textured model with Meshy, clean it in Blender and import it into Unreal. Web app and Windows download.">
+  <meta property="og:title" content="Asset Accelerator · Sublime Developers">
+  <meta property="og:description" content="Concept art to game-ready 3D assets in Unreal Engine 5. Web app and Windows download.">
+  <meta property="og:image" content="https://sublimedevs.io/assets/img/accelerator-1200.webp">
+  <meta name="theme-color" content="#11132a">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>sublime developers</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/color-run/">color run</a>
+        <a href="/asset-accelerator/" aria-current="page">asset accelerator</a>
+        <a class="hide-sm" href="#use">use it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="plate hero drift veil-left veil-deep" aria-label="Asset Accelerator">
+      <picture><img src="/assets/img/accelerator-2400.webp" srcset="/assets/img/accelerator-1200.webp 1200w, /assets/img/accelerator-2400.webp 2400w" sizes="100vw" alt="A lone flat-topped mesa stands on a mirror-flat salt plain at dusk, reflected beneath it."></picture>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">tool · web app and windows download</p>
+        <h1 class="reveal d1">Asset <em>Accelerator</em></h1>
+        <p class="lede reveal d2">Turns concept art into game-ready 3D assets for Unreal Engine 5. Generate or upload a scene, say which objects you want, and each one comes out as a cleaned, textured model in your Unreal project.</p>
+        <div class="actions reveal d3">
+          <a class="btn lantern" href="https://app.sublimedevs.io/" data-app>open the web app <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/download/asset-accelerator" data-dl>download for windows <small>v1.0 · 58.6 MB</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="center">
+        <p class="eyebrow reveal" style="justify-content:center">demo</p>
+        <h2 class="reveal d1">scene to Unreal Engine, <em>start to finish</em></h2>
+        <p class="lede reveal d2">One real run, sped up where it waits: a generated scene, one request to the agent, and the finished asset placed in an Unreal level.</p>
+      </div>
+      <figure class="reveal" style="margin-top:clamp(2.5rem,6vw,4rem)">
+        <div class="frame video-frame">
+          <video src="/assets/demo/asset-accelerator-demo.mp4" poster="/assets/demo/poster.webp" controls muted playsinline preload="metadata" loop></video>
+        </div>
+        <figcaption>One real run, 42 seconds: a painted scene, the agent picking the wayshrine, isolation, four views, Meshy 3D and Blender cleanup, then the import into Unreal Engine 5.8. The waits (about 11 minutes in all) are fast-forwarded and marked with their speed.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" id="walkthrough">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">walkthrough</p>
+          <h2 class="reveal d1">one asset, from scene to <em>level</em></h2>
+        </div>
+        <div class="prose">
+          <p class="bright reveal">Every image below is the real output of the run in the demo: a stone wayshrine, from the first prompt to the actor standing in an Unreal level.</p>
+          <p class="reveal d1">Each step runs as a background job, so you can start the next scene while a model is still being built.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">1 · scene</span>
+            <h3>Generate or upload a scene</h3>
+            <p>Describe a scene and it is painted through OpenArt (Nano Banana by default), or upload concept art you already have. This one came from a single prompt: a mountain pass at dusk with a weathered stone wayshrine and a lantern inside.</p>
+            <p class="under">Style presets keep a project in one look, and a scene can be repainted in another style with the same layout.</p>
+          </div>
+          <figure class="reveal d1"><div class="frame"><img src="/assets/demo/scene.webp" alt="The generated scene: a painted mountain pass at dusk with a small stone wayshrine and a glowing lantern." loading="lazy"></div></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">2 · agent</span>
+            <h3>Say which objects you want</h3>
+            <p>"Extract the stone wayshrine with its glowing lantern as one game prop." A Claude agent names the asset, writes a visual description, estimates its real height (2.8 m here) and draws a box around it. Drag on the image to adjust the box or add objects.</p>
+          </div>
+          <figure class="reveal d1"><div class="frame"><img src="/assets/demo/agent.webp" alt="Asset Accelerator with a box drawn around the wayshrine and the agent's reply naming the asset StoneWayshrine." loading="lazy"></div></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">3 · isolate</span>
+            <h3>The object, alone on grey</h3>
+            <p>The object is redrawn on its own on plain grey in a three-quarter view, using the box and the whole scene, so parts hidden behind other things are filled in. Two candidates are made and graded against the scene (8 and 9 out of 10 here); weak ones are retried and the best becomes the hero image.</p>
+          </div>
+          <figure class="reveal d1"><div class="grid-2"><img src="/assets/demo/isolate-1.webp" alt="Isolation candidate one, scored 8" loading="lazy"><img src="/assets/demo/isolate-2.webp" alt="Isolation candidate two, scored 9" loading="lazy"></div></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">4 · views</span>
+            <h3>Four views</h3>
+            <p>From the hero image it draws the front, right, back and left, each checked against the hero for consistency (7 to 8 out of 10 here). Any single view can be redone or left out of the 3D step.</p>
+          </div>
+          <figure class="reveal d1"><div class="grid-4"><img src="/assets/demo/view-front.webp" alt="Front view" loading="lazy"><img src="/assets/demo/view-right.webp" alt="Right view" loading="lazy"><img src="/assets/demo/view-back.webp" alt="Back view" loading="lazy"><img src="/assets/demo/view-left.webp" alt="Left view" loading="lazy"></div>
+            <figcaption>front · right · back · left</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">5 · 3D model</span>
+            <h3>A textured model from Meshy</h3>
+            <p>The views go to Meshy's multi-image-to-3D model, which returns the mesh with 4K textures: colour, normal, metallic and roughness. This model took 35 Meshy credits. Drag it to turn it: it is the file from the run, reduced for the web.</p>
+          </div>
+          <figure class="reveal d1"><div class="frame" style="aspect-ratio:4/3">
+            <model-viewer src="/assets/demo/wayshrine.glb" poster="/assets/demo/model-poster.webp" alt="Interactive 3D model of the stone wayshrine" camera-controls auto-rotate rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="1" exposure="1.05" camera-orbit="-30deg 75deg auto" loading="lazy"></model-viewer>
+          </div><figcaption>drag to turn · scroll to zoom</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">6 · cleanup</span>
+            <h3>Cleaned in Blender</h3>
+            <p>Blender, run in the background, joins the parts, removes stray geometry, scales the model to its real height, puts the pivot at the centre of its base, connects the emission map if there is one, and exports one GLB with a preview render.</p>
+            <div class="stats">
+              <div>triangles<b>2.76 M</b></div>
+              <div>size<b>2.0 × 1.7 × 2.8 m</b></div>
+              <div>pivot<b>base, centred</b></div>
+            </div>
+          </div>
+          <figure class="reveal d1"><div class="frame"><img src="/assets/demo/clean-preview.webp" alt="Blender preview render of the cleaned wayshrine model." loading="lazy"></div></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-text reveal">
+            <span class="step-num">7 · Unreal Engine</span>
+            <h3>Imported and placed in the level</h3>
+            <p>The model is imported to <code class="k">/Game/MeshyAssets/&lt;Asset&gt;</code>, Nanite is turned on for heavy meshes, a Blueprint <code class="k">BP_&lt;Asset&gt;</code> can be made, and an actor is placed in the open level with its base on the ground.</p>
+            <p><b>Desktop app:</b> this happens live in your open Unreal Editor. <b>Web app:</b> you download an Unreal package and run the one-line command it includes in the editor's Python console.</p>
+            <p class="under">Characters get one more step: Meshy auto-rigging with walk and run clips.</p>
+          </div>
+          <figure class="reveal d1"><div class="frame"><img src="/assets/demo/unreal.webp" alt="The wayshrine placed in an Unreal Engine 5 level, selected in the editor viewport." loading="lazy"></div>
+            <figcaption>“Make prefab” imported the wayshrine into an open Unreal Engine 5.8 project: mesh, textures and Blueprint <code>BP_StoneWayshrine</code> in <code>/Game/MeshyAssets</code>, placed on the ground in the level.</figcaption></figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="use">
+      <div class="center">
+        <p class="eyebrow reveal" style="justify-content:center">use it</p>
+        <h2 class="reveal d1">in your browser, or on <em>Windows</em></h2>
+      </div>
+      <div class="ways">
+        <div class="way reveal">
+          <h3>Web app</h3>
+          <p class="lede">Nothing to install. Runs the whole pipeline on our server; you download each finished asset as an Unreal package.</p>
+          <ul class="checklist">
+            <li>A current browser</li>
+            <li>Your own <b>OpenArt</b> account and credits (sign in from the app)</li>
+            <li>Your own <b>Meshy</b> API key and credits, about 30 to 50 per asset</li>
+            <li class="opt">optional: your own Anthropic API key for the agent; without it you name assets and draw boxes yourself</li>
+            <li><b>Unreal Engine 5</b> with the Python Editor Script Plugin, to import the package</li>
+          </ul>
+          <div class="actions"><a class="btn lantern" href="https://app.sublimedevs.io/" data-app>open the web app <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="way reveal d1" id="download">
+          <h3>Windows app</h3>
+          <p class="lede">Runs on your PC in its own window and imports straight into your open Unreal Editor.</p>
+          <ul class="checklist">
+            <li><b>Windows 10 or 11</b>, 64-bit</li>
+            <li><b>Unreal Engine 5</b> with the Python Editor Script Plugin and Remote Execution on</li>
+            <li><b>Blender 4.2+</b> from <a href="https://www.blender.org/download/">blender.org</a> (installer or portable zip)</li>
+            <li><b>OpenArt</b> account; <b>Meshy</b> account (sign in with <a href="https://nodejs.org">Node.js</a> 18+, or paste an API key)</li>
+            <li class="opt">optional: the Claude Code app signed in, or an Anthropic API key, for the agent</li>
+          </ul>
+          <div class="actions"><a class="btn" href="/download/asset-accelerator" data-dl>download for windows <span class="arrow" aria-hidden="true">↓</span></a></div>
+          <p class="file-meta">AssetAccelerator-1.0.0-win64.zip · 58.6 MB · version 1.0.0<br>SHA-256 <code>ba8e89510f04208bdc1acc5fc8638eeee4835e5f0c6bdd7d7f27708782773ab3</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">windows app</p>
+          <h2 class="reveal d1">install in <em>three steps</em></h2>
+        </div>
+        <ol class="install">
+          <li class="reveal"><span><b>Unzip</b> the download anywhere, for example <code class="k">Documents\AssetAccelerator</code>, and keep its files together.</span></li>
+          <li class="reveal d1"><span><b>Double-click <code class="k">AssetAccelerator.exe</code>.</b> The app opens in its own window; close the window to quit. If Windows says it protected your PC, choose <i>More info</i>, then <i>Run anyway</i> (the app is not code-signed yet).</span></li>
+          <li class="reveal d2"><span><b>Open Settings</b> (the gear): sign in to OpenArt and Meshy and check that Blender was found. In Unreal, enable <i>Python Editor Script Plugin</i> (Edit &gt; Plugins), then tick <i>Enable Remote Execution</i> under Edit &gt; Project Settings &gt; Plugins &gt; Python, and restart the editor.</span></li>
+        </ol>
+      </div>
+      <p class="reveal whisper" style="margin-top:2.6rem;max-width:62ch">To look around first, double-click <i>Start (demo mode, no accounts).cmd</i> in the same folder: the full interface with stand-in images and models, no sign-ins and no credits.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section">
+      <p class="eyebrow reveal">good to know</p>
+      <div class="caveats">
+        <div class="caveat reveal"><h4>Your credits</h4><p>Images and models are made on your own OpenArt and Meshy accounts. A typical prop costs a few OpenArt images and 30 to 50 Meshy credits. Check each service's terms for commercial use.</p></div>
+        <div class="caveat reveal d1"><h4>Blender from blender.org</h4><p>The Microsoft Store edition of Blender cannot be started by other programs. Use the blender.org installer or portable zip; the app finds it, or you set the path to <code class="k">blender.exe</code>.</p></div>
+        <div class="caveat reveal d2"><h4>Unreal Python</h4><p>Both versions import through Unreal's Python Editor Script Plugin. The Windows app also needs Remote Execution on and the editor open (not in Play mode).</p></div>
+        <div class="caveat reveal"><h4>Where files live</h4><p>Windows app: on your PC in <code class="k">%LOCALAPPDATA%\AssetAccelerator</code> and your project's <code class="k">AssetAccelerator</code> folder; models with 4K textures take 50 to 150 MB each. Web app: kept for your session and deleted after 48 hours without use.</p></div>
+        <div class="caveat reveal d1"><h4>Unsigned for now</h4><p>SmartScreen or an antivirus may warn about a new, unsigned program. Compare the SHA-256 above with your download to check it is ours.</p></div>
+        <div class="caveat reveal d2"><h4>Local port</h4><p>The Windows app listens only on your own computer, on <code class="k">127.0.0.1:8765</code>. If another program uses that port, set the environment variable <code class="k">AA_PORT</code> to another number.</p></div>
+      </div>
+      <p class="reveal" style="margin-top:3rem;color:var(--mist)">Questions or bugs: <a class="mail" style="font-size:1.2rem" href="mailto:elan@sublimedevs.io">elan@sublimedevs.io</a></p>
+    </section>
+
+    <section class="plate closing" aria-label="Color Run">
+      <picture><img src="/assets/img/night-2400.webp" srcset="/assets/img/night-1200.webp 1200w, /assets/img/night-2400.webp 2400w" sizes="100vw" alt="A cliff edge falls into darkness under the Milky Way." loading="lazy"></picture>
+      <div class="hero-inner">
+        <p class="eyebrow reveal" style="justify-content:center">also by sublime developers</p>
+        <h2 class="reveal d1">Color <em>Run</em></h2>
+        <p class="lede reveal d2">A number-merging puzzle game. Free in your browser.</p>
+        <div class="actions reveal d3" style="justify-content:center"><a class="btn" href="/color-run/">Color Run <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Sublime Developers · Asset Accelerator is free to use; see the licence in the download</span>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/color-run/">Color Run</a><a href="mailto:elan@sublimedevs.io">Contact</a></nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    // play the demo film when it scrolls into view (muted), pause when it leaves
+    (function () {
+      var v = document.querySelector("#demo video");
+      if (!v || !("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
+      }, { threshold: 0.45 }).observe(v);
+    })();
+  </script>
+</body>
+</html>
