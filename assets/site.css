@@ -303,3 +303,33 @@ footer { border-top: 1px solid var(--cream-faint); }
 .btn.soon:hover { transform: none; }
 
 [hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- page sub-navigation (a product's own sections) */
+.subnav { border-top: 1px solid var(--cream-faint); background: rgba(17, 19, 42, .38); backdrop-filter: blur(10px); }
+.nav.scrolled .subnav { background: transparent; backdrop-filter: none; }
+.subnav-inner {
+  max-width: calc(var(--wrap) + 2 * var(--pad)); margin: 0 auto; padding: .5rem var(--pad);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem;
+}
+.subnav-title {
+  font-family: var(--display); font-size: 1.12rem; letter-spacing: .04em; color: var(--cream); text-decoration: none; white-space: nowrap;
+}
+.subnav-links { display: flex; gap: clamp(.9rem, 2.2vw, 1.8rem); overflow-x: auto; scrollbar-width: none; }
+.subnav-links::-webkit-scrollbar { display: none; }
+.subnav-links a {
+  font-family: var(--body); font-size: .88rem; letter-spacing: .06em; color: var(--mist); text-decoration: none;
+  white-space: nowrap; padding: .15rem 0; border-bottom: 1px solid transparent; transition: color .4s var(--ease), border-color .4s var(--ease);
+}
+.subnav-links a:hover { color: var(--cream); }
+.subnav-links a.on { color: var(--cream); border-bottom-color: var(--rose); }
+.has-subnav section[id] { scroll-margin-top: 7.5rem; }
+.has-subnav .hero .hero-inner { padding-top: 9rem; }
+@media (max-width: 560px) {
+  .subnav-inner { padding-top: .4rem; padding-bottom: .45rem; }
+  .subnav-title { display: none; }
+  .subnav-links { gap: 1.1rem; }
+  .has-subnav section[id] { scroll-margin-top: 9rem; }
+}
+
+figcaption .credit { display: block; margin-top: .5rem; font-size: .82em; opacity: .75; }
+figcaption .credit a { color: inherit; text-decoration-color: var(--cream-faint); }
