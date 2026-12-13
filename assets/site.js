@@ -93,3 +93,23 @@
     .then(function () { clearTimeout(timer); })
     .catch(function () { clearTimeout(timer); soon(); });
 })();
+
+/* Page sub-navigation: mark the section being read. */
+(function () {
+  var links = document.querySelectorAll(".subnav-links a[href^='#']");
+  if (!links.length) return;
+  document.body.classList.add("has-subnav");
+  var map = {}, order = [];
+  links.forEach(function (a) {
+    var s = document.getElementById(a.getAttribute("href").slice(1));
+    if (s) { map[s.id] = a; order.push(s); }
+  });
+  function update() {
+    var y = window.scrollY + window.innerHeight * 0.35, cur = null;
+    order.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    links.forEach(function (a) { a.classList.toggle("on", !!cur && map[cur] === a); });
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();

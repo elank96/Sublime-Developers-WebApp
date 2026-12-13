@@ -26,13 +26,25 @@
       <nav class="nav-links" aria-label="Main">
         <a href="/color-run/">color run</a>
         <a href="/asset-accelerator/" aria-current="page">asset accelerator</a>
-        <a class="hide-sm" href="#use">use it</a>
+        <a class="hide-sm" href="/#contact">contact</a>
       </nav>
     </div>
+    <nav class="subnav" aria-label="Asset Accelerator sections">
+      <div class="subnav-inner">
+        <a class="subnav-title" href="#top">Asset Accelerator</a>
+        <div class="subnav-links">
+          <a href="#demo">demo</a>
+          <a href="#walkthrough">walkthrough</a>
+          <a href="#use">use it</a>
+          <a href="#install">install</a>
+          <a href="#good-to-know">good to know</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <section class="plate hero drift veil-left veil-deep" aria-label="Asset Accelerator">
+    <section class="plate hero drift veil-left veil-deep" id="top" aria-label="Asset Accelerator">
       <picture><img src="/assets/img/accelerator-2400.webp" srcset="/assets/img/accelerator-1200.webp 1200w, /assets/img/accelerator-2400.webp 2400w" sizes="100vw" alt="A lone flat-topped mesa stands on a mirror-flat salt plain at dusk, reflected beneath it."></picture>
       <div class="hero-inner">
         <p class="eyebrow reveal">tool · web app and windows download</p>
@@ -53,9 +65,9 @@
       </div>
       <figure class="reveal" style="margin-top:clamp(2.5rem,6vw,4rem)">
         <div class="frame video-frame">
-          <video src="/assets/demo/asset-accelerator-demo.mp4" poster="/assets/demo/poster.webp" controls muted playsinline preload="metadata" loop></video>
+          <video src="/assets/demo/asset-accelerator-demo.mp4?v=6" poster="/assets/demo/poster.webp" controls playsinline preload="metadata"></video>
         </div>
-        <figcaption>One real run, 42 seconds: a painted scene, the agent picking the wayshrine, isolation, four views, Meshy 3D and Blender cleanup, then the import into Unreal Engine 5.8. The waits (about 11 minutes in all) are fast-forwarded and marked with their speed.</figcaption>
+        <figcaption>One real run, 42 seconds: a painted scene, the agent picking the wayshrine, isolation, four views, Meshy 3D and Blender cleanup, then the import into Unreal Engine 5.8. The waits (about 11 minutes in all) are fast-forwarded and marked with their speed.<span class="credit">Narration: AI voice (Kokoro). Music: “Backbay Lounge” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</span></figcaption>
       </figure>
     </section>
 
@@ -185,7 +197,7 @@
       </div>
     </section>
 
-    <section class="section tight">
+    <section class="section tight" id="install">
       <div class="split">
         <div>
           <p class="eyebrow reveal">windows app</p>
@@ -202,7 +214,7 @@
 
     <hr class="rule">
 
-    <section class="section">
+    <section class="section" id="good-to-know">
       <p class="eyebrow reveal">good to know</p>
       <div class="caveats">
         <div class="caveat reveal"><h4>Your credits</h4><p>Images and models are made on your own OpenArt and Meshy accounts. A typical prop costs a few OpenArt images and 30 to 50 Meshy credits. Check each service's terms for commercial use.</p></div>
