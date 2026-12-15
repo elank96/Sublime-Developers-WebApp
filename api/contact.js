@@ -64,9 +64,14 @@ module.exports = async function handler(req, res) {
     });
     if (r.ok) return reply(200);
     const err = await r.json().catch(() => ({}));
-    console.error("contact: Resend answered", r.status, err.name || ""); // not err.message: it can contain the inbox address
+    // a short code only: err.message can contain the inbox address
+    const about = /only send testing emails/i.test(err.message) ? "recipient-not-account-owner" : /api key/i.test(err.message) ? "api-key" : /not verified/i.test(err.message) ? "sender-domain" : "other";
+    const code = [r.status, String(err.name || "unknown").replace(/\W/g, ""), about].join(" ");
+    console.error("contact: Resend answered", code);
+    res.setHeader("X-Contact-Error", code);
   } catch (e) {
     console.error("contact: could not reach Resend:", e.name);
+    res.setHeader("X-Contact-Error", "request-failed " + String(e.name).replace(/\W/g, ""));
   }
   giveBack(ip);
   return reply(502, "Your message didn't go through. Please try again in a minute.");
