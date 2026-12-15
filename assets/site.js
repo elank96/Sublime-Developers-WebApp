@@ -8,6 +8,12 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // the sections menu sticks right under the nav, whatever its height (one row on desktop, two on phones)
+  function navHeight() { if (nav) document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px"); }
+  window.addEventListener("resize", navHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(navHeight);
+  navHeight();
+
   // reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduce) {
