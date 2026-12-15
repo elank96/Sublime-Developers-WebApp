@@ -3,6 +3,7 @@
 //   RESEND_API_KEY  a Resend key with sending access only
 //   CONTACT_TO      the inbox that receives the messages
 //   CONTACT_FROM    optional sender; the default only delivers to the Resend account's own address
+// Vercel applies a changed variable only to new deployments: publish again after editing one.
 const LIMITS = { name: 100, email: 200, message: 5000 };
 const WINDOW_MS = 10 * 60 * 1000, MAX_PER_WINDOW = 4;
 const recent = new Map(); // ip -> send times; per server instance, so a brake on floods rather than a guarantee
