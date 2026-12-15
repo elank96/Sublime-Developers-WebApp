@@ -16,6 +16,8 @@ function tooMany(ip) {
   recent.set(ip, times);
   return false;
 }
+// a message that was not delivered does not count toward the limit
+function giveBack(ip) { const times = recent.get(ip); if (times) times.pop(); }
 
 const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
 
@@ -41,7 +43,7 @@ module.exports = async function handler(req, res) {
   if (!/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]+$/.test(visitor)) return reply(400, "Please check your email address, so we can reply.");
   if (name.length > LIMITS.name || visitor.length > LIMITS.email || message.length > LIMITS.message) return reply(400, "That message is too long. Please shorten it.");
 
-  const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO;
+  const key = (process.env.RESEND_API_KEY || "").trim(), to = (process.env.CONTACT_TO || "").trim();
   if (!key || !to) { console.error("contact: RESEND_API_KEY or CONTACT_TO is not set"); return reply(503, "Messages can't be sent right now. Please try again later."); }
 
   const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim();
@@ -66,5 +68,6 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     console.error("contact: could not reach Resend:", e.name);
   }
+  giveBack(ip);
   return reply(502, "Your message didn't go through. Please try again in a minute.");
 };
