@@ -119,3 +119,73 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+/* Contact box: every [data-contact] link opens the same message window; /api/contact delivers it. */
+(function () {
+  var links = document.querySelectorAll("[data-contact]");
+  if (!links.length || !window.fetch || !window.HTMLDialogElement) return;
+  var box, form, done, status, send;
+
+  function build() {
+    box = document.createElement("dialog");
+    box.className = "contact-box";
+    box.setAttribute("aria-labelledby", "contact-title");
+    box.innerHTML =
+      '<div class="contact-head"><h2 id="contact-title">send a <em>message</em></h2>' +
+      '<button class="contact-close" type="button" aria-label="Close">&times;</button></div>' +
+      '<form novalidate>' +
+      '<label>your name (optional)<input name="name" type="text" autocomplete="name" maxlength="100"></label>' +
+      '<label>your email, so we can reply<input name="email" type="email" autocomplete="email" maxlength="200" required></label>' +
+      '<label>message<textarea name="message" maxlength="5000" required></textarea></label>' +
+      '<div class="trap" aria-hidden="true"><label>leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="contact-foot"><button class="btn lantern" type="submit">send</button><p class="contact-status" role="alert"></p></div>' +
+      '</form>' +
+      '<p class="contact-done" role="status" tabindex="-1" hidden>Thank you. Your message is on its way.</p>';
+    document.body.appendChild(box);
+    form = box.querySelector("form"); done = box.querySelector(".contact-done");
+    status = box.querySelector(".contact-status"); send = form.querySelector("[type=submit]");
+    box.querySelector(".contact-close").addEventListener("click", function () { box.close(); });
+    var downOutside = false; // close on a click outside, but not when a text selection ends outside
+    box.addEventListener("pointerdown", function (e) { downOutside = e.target === box && !inside(e); });
+    box.addEventListener("click", function (e) { if (downOutside && e.target === box && !inside(e)) box.close(); });
+    box.addEventListener("close", function () { document.documentElement.style.overflow = ""; });
+    form.addEventListener("submit", submit);
+  }
+  function inside(e) {
+    var r = box.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  }
+
+  function open(e) {
+    e.preventDefault();
+    if (!box) build();
+    if (!done.hidden) { done.hidden = true; form.hidden = false; }
+    status.textContent = "";
+    document.documentElement.style.overflow = "hidden";
+    box.showModal();
+    form.elements.name.focus();
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    if (send.disabled) return;
+    var f = form.elements;
+    if (!f.email.value.trim() || !f.email.checkValidity()) { status.textContent = "Please check your email address, so we can reply."; f.email.focus(); return; }
+    if (!f.message.value.trim()) { status.textContent = "Please write a message first."; f.message.focus(); return; }
+    status.textContent = ""; send.disabled = true; send.textContent = "sending…";
+    fetch("/api/contact", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, message: f.message.value, website: f.website.value })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d.ok) throw new Error(d.error || "");
+        form.reset(); form.hidden = true; done.hidden = false; done.focus();
+      });
+    }).catch(function (err) {
+      var known = err && err.name === "Error" && err.message;
+      status.textContent = known || "Your message didn't go through. Please check your connection and try again.";
+    }).then(function () { send.disabled = false; send.textContent = "send"; });
+  }
+
+  links.forEach(function (a) { a.addEventListener("click", open); });
+})();

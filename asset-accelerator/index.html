@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=20261215a">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215b">
   <script type="module" src="https://unpkg.com/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
       <nav class="nav-links" aria-label="Main">
         <a href="/color-run/">color run</a>
         <a href="/asset-accelerator/" aria-current="page">asset accelerator</a>
-        <a class="hide-sm" href="/#contact">contact</a>
+        <a href="/#contact" data-contact>contact us</a>
       </nav>
     </div>
   </header>
@@ -222,7 +222,7 @@
         <div class="caveat reveal d1"><h4>Unsigned for now</h4><p>SmartScreen or an antivirus may warn about a new, unsigned program. Compare the SHA-256 above with your download to check it is ours.</p></div>
         <div class="caveat reveal d2"><h4>Local port</h4><p>The Windows app listens only on your own computer, on <code class="k">127.0.0.1:8765</code>. If another program uses that port, set the environment variable <code class="k">AA_PORT</code> to another number.</p></div>
       </div>
-      <p class="reveal" style="margin-top:3rem;color:var(--mist)">Questions or bugs: <a class="mail" style="font-size:1.2rem" href="mailto:elan@sublimedevs.io">elan@sublimedevs.io</a></p>
+      <p class="reveal" style="margin-top:3rem;color:var(--mist)">Questions or bugs? <a class="mail" style="font-size:1.2rem" href="/#contact" data-contact>Send a message</a></p>
     </section>
 
     <section class="plate closing" aria-label="Color Run">
@@ -239,10 +239,10 @@
   <footer>
     <div class="footer-inner">
       <span>© 2026 Sublime Developers · Asset Accelerator is free to use; see the licence in the download</span>
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/color-run/">Color Run</a><a href="mailto:elan@sublimedevs.io">Contact</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/color-run/">Color Run</a><a href="/#contact" data-contact>Contact</a></nav>
     </div>
   </footer>
-  <script src="/assets/site.js?v=20261215a"></script>
+  <script src="/assets/site.js?v=20261215b"></script>
   <script>
     // play the demo film when it scrolls into view (muted), pause when it leaves
     (function () {

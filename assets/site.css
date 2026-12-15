@@ -77,7 +77,6 @@ main, footer, .nav { position: relative; z-index: 2; }
 .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 @media (max-width: 680px) {
   .brand { letter-spacing: .18em; font-size: 1.02rem; }
-  .nav-links a.hide-sm { display: none; }
 }
 
 /* ---------------------------------------------------------------- plates (painted full-bleed scenes) */
@@ -279,7 +278,7 @@ footer { border-top: 1px solid var(--cream-faint); }
 
 /* phones: two-row nav, buttons that never overflow */
 .nav-links a { white-space: nowrap; }
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .nav-inner { flex-direction: column; align-items: flex-start; gap: .45rem; padding-top: .9rem; padding-bottom: .9rem; }
   .nav-links { gap: 1.3rem; }
   .nav-links a { font-size: 1rem; }
@@ -329,3 +328,34 @@ footer { border-top: 1px solid var(--cream-faint); }
 
 figcaption .credit { display: block; margin-top: .5rem; font-size: .82em; opacity: .75; }
 figcaption .credit a { color: inherit; text-decoration-color: var(--cream-faint); }
+
+/* ---------------------------------------------------------------- contact box */
+button.btn { font-weight: inherit; line-height: inherit; }
+.contact-box {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.5rem, 4vw, 2.4rem); overflow-y: auto;
+  color: var(--cream); background: linear-gradient(170deg, #262a50, var(--night) 75%);
+  border: 1px solid rgba(242, 233, 214, .2); border-radius: 18px; box-shadow: 0 40px 120px rgba(5, 6, 18, .75);
+}
+.contact-box::backdrop { background: rgba(10, 11, 26, .72); backdrop-filter: blur(6px); }
+.contact-box[open] { animation: rise .5s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.contact-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.contact-head h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem); }
+.contact-close {
+  flex: none; width: 2.5rem; height: 2.5rem; margin: -.35rem -.5rem 0 0; border: 0; border-radius: 50%; background: none;
+  color: var(--cream-dim); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: color .3s var(--ease), background .3s var(--ease);
+}
+.contact-close:hover { color: var(--cream); background: rgba(242, 233, 214, .08); }
+.contact-box form { display: grid; gap: 1.1rem; margin-top: 1.4rem; }
+.contact-box label { display: grid; gap: .3rem; font-family: var(--display); font-size: 1.08rem; letter-spacing: .04em; color: var(--cream-dim); }
+.contact-box input, .contact-box textarea {
+  width: 100%; padding: .7rem .9rem; font: 400 1.08rem/1.5 var(--body); letter-spacing: 0; color: var(--cream);
+  background: rgba(17, 19, 42, .6); border: 1px solid rgba(242, 233, 214, .24); border-radius: 8px; transition: border-color .3s var(--ease);
+}
+.contact-box textarea { min-height: 8.5rem; resize: vertical; }
+.contact-box input:focus, .contact-box textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+.contact-box .trap { position: absolute; left: -9999px; }
+.contact-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.3rem; }
+.contact-foot .btn[disabled] { opacity: .6; cursor: default; transform: none; }
+.contact-status { flex: 1 1 12rem; margin: 0; font-size: 1rem; line-height: 1.45; color: #f0c3b6; }
+.contact-done { margin: 1.4rem 0 0; color: var(--cream-dim); outline: none; }
