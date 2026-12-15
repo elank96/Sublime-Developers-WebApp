@@ -90,7 +90,7 @@
       a.setAttribute("aria-disabled", "true");
       a.classList.add("soon");
       a.innerHTML = "web app · opening soon";
-      a.title = "The hosted version is being set up. The Windows app works today.";
+      a.title = "The hosted version is being set up.";
     });
     notes.forEach(function (n) { n.hidden = false; });
   };

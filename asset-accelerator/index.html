@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Asset Accelerator · Sublime Developers</title>
-  <meta name="description" content="Asset Accelerator turns concept art into game-ready 3D assets for Unreal Engine 5: isolate each object, draw four views, build a textured model with Meshy, clean it in Blender and import it into Unreal. Web app and Windows download.">
+  <meta name="description" content="Asset Accelerator turns concept art into game-ready 3D assets for Unreal Engine 5: isolate each object, draw four views, build a textured model with Meshy, clean it in Blender and import it into Unreal. Runs in your browser.">
   <meta property="og:title" content="Asset Accelerator · Sublime Developers">
-  <meta property="og:description" content="Concept art to game-ready 3D assets in Unreal Engine 5. Web app and Windows download.">
+  <meta property="og:description" content="Concept art to game-ready 3D assets in Unreal Engine 5. Runs in your browser.">
   <meta property="og:image" content="https://sublimedevs.io/assets/img/accelerator-1200.webp">
   <meta name="theme-color" content="#11132a">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=20261215b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215c">
   <script type="module" src="https://unpkg.com/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -35,12 +35,11 @@
     <section class="plate hero drift veil-left veil-deep" id="top" aria-label="Asset Accelerator">
       <picture><img src="/assets/img/accelerator-2400.webp" srcset="/assets/img/accelerator-1200.webp 1200w, /assets/img/accelerator-2400.webp 2400w" sizes="100vw" alt="A lone flat-topped mesa stands on a mirror-flat salt plain at dusk, reflected beneath it."></picture>
       <div class="hero-inner">
-        <p class="eyebrow reveal">tool · web app and windows download</p>
+        <p class="eyebrow reveal">tool · in your browser</p>
         <h1 class="reveal d1">Asset <em>Accelerator</em></h1>
         <p class="lede reveal d2">Turns concept art into game-ready 3D assets for Unreal Engine 5. Generate or upload a scene, say which objects you want, and each one comes out as a cleaned, textured model in your Unreal project.</p>
         <div class="actions reveal d3">
           <a class="btn lantern" href="https://app.sublimedevs.io/" data-app>open the web app <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="/download/asset-accelerator" data-dl>download for windows <small>v1.0 · 58.6 MB</small></a>
         </div>
       </div>
     </section>
@@ -50,7 +49,6 @@
         <a href="#demo">demo</a>
         <a href="#walkthrough">walkthrough</a>
         <a href="#use">use it</a>
-        <a href="#install">install</a>
         <a href="#good-to-know">good to know</a>
       </div>
     </nav>
@@ -152,7 +150,7 @@
             <span class="step-num">7 · Unreal Engine</span>
             <h3>Imported and placed in the level</h3>
             <p>The model is imported to <code class="k">/Game/MeshyAssets/&lt;Asset&gt;</code>, Nanite is turned on for heavy meshes, a Blueprint <code class="k">BP_&lt;Asset&gt;</code> can be made, and an actor is placed in the open level with its base on the ground.</p>
-            <p><b>Desktop app:</b> this happens live in your open Unreal Editor. <b>Web app:</b> you download an Unreal package and run the one-line command it includes in the editor's Python console.</p>
+            <p>You download the asset as an Unreal package and run the one-line command it includes in the editor's Python console.</p>
             <p class="under">Characters get one more step: Meshy auto-rigging with walk and run clips.</p>
           </div>
           <figure class="reveal d1"><div class="frame"><img src="/assets/demo/unreal.webp" alt="The wayshrine placed in an Unreal Engine 5 level, selected in the editor viewport." loading="lazy"></div>
@@ -164,12 +162,12 @@
     <section class="section" id="use">
       <div class="center">
         <p class="eyebrow reveal" style="justify-content:center">use it</p>
-        <h2 class="reveal d1">in your browser, or on <em>Windows</em></h2>
+        <h2 class="reveal d1">in your <em>browser</em></h2>
       </div>
-      <div class="ways">
+      <div class="ways one">
         <div class="way reveal">
           <h3>Web app</h3>
-          <p class="lede">Nothing to install. Runs the whole pipeline on our server; you download each finished asset as an Unreal package.<span data-app-note hidden> <em>The web app is opening soon; the Windows app works today.</em></span></p>
+          <p class="lede">Nothing to install. Runs the whole pipeline on our server; you download each finished asset as an Unreal package.<span data-app-note hidden> <em>The web app is opening soon.</em></span></p>
           <ul class="checklist">
             <li>A current browser</li>
             <li>Your own <b>OpenArt</b> account and credits (sign in from the app)</li>
@@ -179,35 +177,7 @@
           </ul>
           <div class="actions"><a class="btn lantern" href="https://app.sublimedevs.io/" data-app>open the web app <span class="arrow" aria-hidden="true">→</span></a></div>
         </div>
-        <div class="way reveal d1" id="download">
-          <h3>Windows app</h3>
-          <p class="lede">Runs on your PC in its own window and imports straight into your open Unreal Editor.</p>
-          <ul class="checklist">
-            <li><b>Windows 10 or 11</b>, 64-bit</li>
-            <li><b>Unreal Engine 5</b> with the Python Editor Script Plugin and Remote Execution on</li>
-            <li><b>Blender 4.2+</b> from <a href="https://www.blender.org/download/">blender.org</a> (installer or portable zip)</li>
-            <li><b>OpenArt</b> account; <b>Meshy</b> account (sign in with <a href="https://nodejs.org">Node.js</a> 18+, or paste an API key)</li>
-            <li class="opt">optional: the Claude Code app signed in, or an Anthropic API key, for the agent</li>
-          </ul>
-          <div class="actions"><a class="btn" href="/download/asset-accelerator" data-dl>download for windows <span class="arrow" aria-hidden="true">↓</span></a></div>
-          <p class="file-meta">AssetAccelerator-1.0.0-win64.zip · 58.6 MB · version 1.0.0<br>SHA-256 <code>6a212300b7ae13d117f8d150191905d30a68e1ad13360c5498abe5ed9078c515</code></p>
-        </div>
       </div>
-    </section>
-
-    <section class="section tight" id="install">
-      <div class="split">
-        <div>
-          <p class="eyebrow reveal">windows app</p>
-          <h2 class="reveal d1">install in <em>three steps</em></h2>
-        </div>
-        <ol class="install">
-          <li class="reveal"><span><b>Unzip</b> the download anywhere, for example <code class="k">Documents\AssetAccelerator</code>, and keep its files together.</span></li>
-          <li class="reveal d1"><span><b>Double-click <code class="k">AssetAccelerator.exe</code>.</b> The app opens in its own window; close the window to quit. If Windows says it protected your PC, choose <i>More info</i>, then <i>Run anyway</i> (the app is not code-signed yet).</span></li>
-          <li class="reveal d2"><span><b>Open Settings</b> (the gear): sign in to OpenArt and Meshy and check that Blender was found. In Unreal, enable <i>Python Editor Script Plugin</i> (Edit &gt; Plugins), then tick <i>Enable Remote Execution</i> under Edit &gt; Project Settings &gt; Plugins &gt; Python, and restart the editor.</span></li>
-        </ol>
-      </div>
-      <p class="reveal whisper" style="margin-top:2.6rem;max-width:62ch">To look around first, double-click <i>Start (demo mode, no accounts).cmd</i> in the same folder: the full interface with stand-in images and models, no sign-ins and no credits.</p>
     </section>
 
     <hr class="rule">
@@ -216,11 +186,8 @@
       <p class="eyebrow reveal">good to know</p>
       <div class="caveats">
         <div class="caveat reveal"><h4>Your credits</h4><p>Images and models are made on your own OpenArt and Meshy accounts. A typical prop costs a few OpenArt images and 30 to 50 Meshy credits. Check each service's terms for commercial use.</p></div>
-        <div class="caveat reveal d1"><h4>Blender from blender.org</h4><p>The Microsoft Store edition of Blender cannot be started by other programs. Use the blender.org installer or portable zip; the app finds it, or you set the path to <code class="k">blender.exe</code>.</p></div>
-        <div class="caveat reveal d2"><h4>Unreal Python</h4><p>Both versions import through Unreal's Python Editor Script Plugin. The Windows app also needs Remote Execution on and the editor open (not in Play mode).</p></div>
-        <div class="caveat reveal"><h4>Where files live</h4><p>Windows app: on your PC in <code class="k">%LOCALAPPDATA%\AssetAccelerator</code> and your project's <code class="k">AssetAccelerator</code> folder; models with 4K textures take 50 to 150 MB each. Web app: kept for your session and deleted after 48 hours without use.</p></div>
-        <div class="caveat reveal d1"><h4>Unsigned for now</h4><p>SmartScreen or an antivirus may warn about a new, unsigned program. Compare the SHA-256 above with your download to check it is ours.</p></div>
-        <div class="caveat reveal d2"><h4>Local port</h4><p>The Windows app listens only on your own computer, on <code class="k">127.0.0.1:8765</code>. If another program uses that port, set the environment variable <code class="k">AA_PORT</code> to another number.</p></div>
+        <div class="caveat reveal d1"><h4>Unreal Python</h4><p>The package imports through Unreal's Python Editor Script Plugin. Enable it under Edit &gt; Plugins and restart the editor.</p></div>
+        <div class="caveat reveal d2"><h4>Where files live</h4><p>On our server, kept for your session and deleted after 48 hours without use.</p></div>
       </div>
       <p class="reveal" style="margin-top:3rem;color:var(--mist)">Questions or bugs? <a class="mail" style="font-size:1.2rem" href="/#contact" data-contact>Send a message</a></p>
     </section>
@@ -238,11 +205,11 @@
 
   <footer>
     <div class="footer-inner">
-      <span>© 2026 Sublime Developers · Asset Accelerator is free to use; see the licence in the download</span>
+      <span>© 2026 Sublime Developers · Asset Accelerator is free to use</span>
       <nav aria-label="Footer"><a href="/">Home</a><a href="/color-run/">Color Run</a><a href="/#contact" data-contact>Contact</a></nav>
     </div>
   </footer>
-  <script src="/assets/site.js?v=20261215b"></script>
+  <script src="/assets/site.js?v=20261215c"></script>
   <script>
     // play the demo film when it scrolls into view (muted), pause when it leaves
     (function () {
