@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/assets/img/hero-2400.webp" imagesrcset="/assets/img/hero-1200.webp 1200w, /assets/img/hero-2400.webp 2400w" imagesizes="100vw">
-  <link rel="stylesheet" href="/assets/site.css?v=20261215a">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215b">
 </head>
 <body>
   <canvas id="motes" aria-hidden="true"></canvas>
@@ -27,7 +27,7 @@
       <nav class="nav-links" aria-label="Main">
         <a href="/color-run/">color run</a>
         <a href="/asset-accelerator/">asset accelerator</a>
-        <a class="hide-sm" href="#contact">contact</a>
+        <a href="/#contact" data-contact>contact us</a>
       </nav>
     </div>
   </header>
@@ -71,7 +71,8 @@
       <picture><img src="/assets/img/night-2400.webp" srcset="/assets/img/night-1200.webp 1200w, /assets/img/night-2400.webp 2400w" sizes="100vw" alt="A cliff edge falls into darkness under the Milky Way." loading="lazy"></picture>
       <div class="hero-inner">
         <p class="eyebrow reveal" style="justify-content:center">contact</p>
-        <p class="reveal d1"><a class="mail big" href="mailto:elan@sublimedevs.io">elan@sublimedevs.io</a></p>
+        <h2 class="reveal d1">say <em>hello</em></h2>
+        <div class="actions reveal d2" style="justify-content:center"><button class="btn" type="button" data-contact>write a message <span class="arrow" aria-hidden="true">→</span></button></div>
       </div>
     </section>
   </main>
@@ -79,9 +80,9 @@
   <footer>
     <div class="footer-inner">
       <span>© 2026 Sublime Developers</span>
-      <nav aria-label="Footer"><a href="/color-run/">Color Run</a><a href="/asset-accelerator/">Asset Accelerator</a><a href="mailto:elan@sublimedevs.io">Contact</a></nav>
+      <nav aria-label="Footer"><a href="/color-run/">Color Run</a><a href="/asset-accelerator/">Asset Accelerator</a><a href="/#contact" data-contact>Contact</a></nav>
     </div>
   </footer>
-  <script src="/assets/site.js?v=20261215a"></script>
+  <script src="/assets/site.js?v=20261215b"></script>
 </body>
 </html>
